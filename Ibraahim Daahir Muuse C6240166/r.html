@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Registration with Attempts</title>
+  <style>
+    body {
+      background:#f7f7f7;
+      font-family: Arial, sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      margin:0;
+    }
+    .card {
+      background:white;
+      padding:20px 24px;
+      border-radius:10px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.08);
+      width:340px;
+      text-align:center;
+    }
+    .card h2 { margin:0 0 12px; }
+    input {
+      width: 92%;
+      padding:10px;
+      margin:8px 0;
+      border-radius:6px;
+      border:1px solid #ccc;
+      font-size:14px;
+    }
+    button {
+      width: 96%;
+      padding:10px;
+      background:#28a745;
+      color:white;
+      border:0;
+      border-radius:6px;
+      cursor:pointer;
+      font-size:15px;
+      margin-top:8px;
+    }
+    button:disabled { background:#9ad8a6; cursor:not-allowed; }
+    .muted { font-size:13px; color:#666; margin-top:8px; }
+    .danger { color:#b30000; font-weight:600; }
+    .success { color:#155724; font-weight:600; }
+    .small { font-size:12px; color:#444; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Register (Create User)</h2>
+
+    <input type="text" id="fullname" placeholder="Full Name">
+    <input type="text" id="username" placeholder="Username">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+
+    <button id="createBtn">Create Account</button>
+
+    <div class="small">Attempts left: <span id="attemptsDisplay">3</span></div>
+    <div id="msg" class="muted"></div>
+    <div class="small" style="margin-top:10px;">
+      Already created users stored in browser (for demo) — refresh page to see persistence.
+    </div>
+  </div>
+
+  <script>
+    // --- Config ---
+    const MAX_ATTEMPTS = 3;
+
+    // --- Elements ---
+    const fullnameEl = document.getElementById('fullname');
+    const usernameEl = document.getElementById('username');
+    const emailEl = document.getElementById('email');
+    const passwordEl = document.getElementById('password');
+    const confirmEl = document.getElementById('confirmPassword');
+    const createBtn = document.getElementById('createBtn');
+    const attemptsDisplay = document.getElementById('attemptsDisplay');
+    const msgDiv = document.getElementById('msg');
+
+    // --- localStorage keys ---
+    const LS_USERS_KEY = 'demo_users';
+    const LS_ATTEMPTS_KEY = 'register_attempts';
+
+    // --- Initialize attempts (persisted) ---
+    let attempts = loadAttempts();
+
+    function loadAttempts() {
+      const v = localStorage.getItem(LS_ATTEMPTS_KEY);
+      if (v === null) {
+        localStorage.setItem(LS_ATTEMPTS_KEY, String(MAX_ATTEMPTS));
+        return MAX_ATTEMPTS;
+      }
+      const n = parseInt(v, 10);
+      return isNaN(n) ? MAX_ATTEMPTS : n;
+    }
+
+    function saveAttempts(value) {
+      attempts = value;
+      localStorage.setItem(LS_ATTEMPTS_KEY, String(value));
+      attemptsDisplay.textContent = String(value);
+    }
+
+    // --- Users storage helpers ---
+    function loadUsers() {
+      try {
+        const raw = localStorage.getItem(LS_USERS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function saveUser(userObj) {
+      const arr = loadUsers();
+      arr.push(userObj);
+      localStorage.setItem(LS_USERS_KEY, JSON.stringify(arr));
+    }
+    function usernameExists(username) {
+      const arr = loadUsers();
+      return arr.some(u => u.username.toLowerCase() === username.toLowerCase());
+    }
+
+    // --- Utility: simple email check ---
+    function isValidEmail(email) {
+      // Simple regex (good for basic validation)
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    // --- Disable form when no attempts left ---
+    function updateFormState() {
+      const disabled = attempts <= 0;
+      fullnameEl.disabled = disabled;
+      usernameEl.disabled = disabled;
+      emailEl.disabled = disabled;
+      passwordEl.disabled = disabled;
+      confirmEl.disabled = disabled;
+      createBtn.disabled = disabled;
+
+      attemptsDisplay.textContent = String(attempts);
+      if (disabled) {
+        msgDiv.innerHTML = '<span class="danger">No attempts left. Registration disabled.</span>';
+      }
+    }
+
+    // --- On success: reset attempts and show message ---
+    function onSuccess(userObj) {
+      // Save user
+      saveUser(userObj);
+
+      // Reset form
+      document.getElementById('fullname').value = '';
+      document.getElementById('username').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('password').value = '';
+      document.getElementById('confirmPassword').value = '';
+
+      // Reset attempts
+      saveAttempts(MAX_ATTEMPTS);
+
+      // Show success
+      msgDiv.innerHTML = '<span class="success">Account created successfully! Welcome, ' + userObj.fullname + '.</span>';
+      alert(' Account created successfully! Welcome, ' + userObj.fullname);
+    }
+
+    // --- On failure: decrement attempts and show message ---
+    function onFailure(text) {
+      attempts = Math.max(0, attempts - 1);
+      saveAttempts(attempts);
+
+      if (attempts > 0) {
+        msgDiv.innerHTML = '<span class="danger">' + text + ' You have ' + attempts + ' attempt(s) left.</span>';
+        alert(' ' + text + ' You have ' + attempts + ' attempt(s) left.');
+      } else {
+        msgDiv.innerHTML = '<span class="danger">' + text + ' No attempts left. Registration disabled.</span>';
+        alert(' ' + text + ' No attempts left. Registration disabled.');
+      }
+      updateFormState();
+    }
+
+    // --- Main create function ---
+    function createUser() {
+      // If already disabled, do nothing
+      if (attempts <= 0) {
+        alert(' Registration is disabled (no attempts left).');
+        return;
+      }
+
+      let fullname = fullnameEl.value.trim();
+      let username = usernameEl.value.trim();
+      let email = emailEl.value.trim();
+      let password = passwordEl.value;
+      let confirmPassword = confirmEl.value;
+
+      // 1) Required fields
+      if (!fullname || !username || !email || !password || !confirmPassword) {
+        onFailure('Please fill in all fields.');
+        return;
+      }
+
+      // 2) Email format
+      if (!isValidEmail(email)) {
+        onFailure('Invalid email address.');
+        return;
+      }
+
+      // 3) Password length
+      if (password.length < 4) {
+        onFailure('Password must be at least 4 characters.');
+        return;
+      }
+
+      // 4) Passwords match
+      if (password !== confirmPassword) {
+        onFailure('Passwords do not match.');
+        return;
+      }
+
+    
+      if (usernameExists(username)) {
+        onFailure('Username already exists. Try another.');
+        return;
+      }
+
+    
+      let user = {
+        fullname: fullname,
+        username: username,
+        email: email,
+        createdAt: new Date().toISOString()
+
+
+      onSuccess(userObj);
+    }
+
+  </script>
+</body>
+</html>

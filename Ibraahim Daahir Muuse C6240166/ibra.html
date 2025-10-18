@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Examples</title>
+</head>
+<body>
+  
+
+  <script>
+    // Example: Shopping Discount Calculator
+    let itemPrice = 50;
+    let quantity = 3;
+    let budget = 200;
+
+    let totalCost = itemPrice * quantity;
+    let moneyLeft = budget - totalCost;
+    let canAfford = totalCost <= budget;
+    let discountApplied = (quantity >= 3) && (totalCost > 100);
+
+    console.log("Total cost: $" + totalCost);
+    console.log("Money left after purchase: $" + moneyLeft);
+    console.log("Can the buyer afford? " + canAfford);
+    console.log("Discount applied? " + discountApplied);
+
+    // Student Pass Check
+    let math = 40;
+    let english = 55;
+
+    let average = (math + english) / 2;
+    let passedMath = math >= 40;
+    let passedEnglish = english >= 40;
+    let overallPass = passedMath && passedEnglish;
+
+    console.log("Math marks: " + math);
+    console.log("English marks: " + english);
+    console.log("Average: " + average);
+    console.log("Passed Math? " + passedMath);
+    console.log("Passed English? " + passedEnglish);
+    console.log("Overall Pass? " + overallPass);
+
+    // Age Check for Movie Ticket
+    let age = 17;
+    let yearsTo18 = 18 - age;
+    let oldEnough = age >= 18;
+    let allowEntry = oldEnough || (age >= 16 && age < 18);
+
+    console.log("Age: " + age);
+    console.log("Old Enough? " + oldEnough);
+    console.log("Entry Allowed? " + allowEntry);
+
+    // Temperature Check (Weather App)
+    let temperature = 30;
+    let doubleTemp = temperature * 2;
+    let isHot = temperature > 25;
+    let isCold = temperature < 15;
+    let normalWeather = !isHot && !isCold;
+
+    console.log("Temperature: " + temperature + "°C");
+    console.log("Is Hot? " + isHot);
+    console.log("Is Cold? " + isCold);
+    console.log("Normal Weather? " + normalWeather);
+
+    // Traffic Light Example
+    let redLight = false;
+    let greenLight = true;
+    let timeWaited = 30 + 10;
+    let tooLong = timeWaited > 40;
+    let canCross = greenLight && !redLight;
+
+    console.log("Time Waited: " + timeWaited + "s");
+    console.log("Too Long Waiting? " + tooLong);
+    console.log("Can Cross? " + canCross);
+
+    // Bus Fare Check
+    let fare = 15;
+    let money = 20;
+    let balance = money - fare;
+    let enoughMoney = money >= fare;
+    let canTravel = enoughMoney && fare > 0;
+
+    console.log("Fare: $" + fare);
+    console.log("Money: $" + money);
+    console.log("Balance after paying: $" + balance);
+    console.log("Can Travel? " + canTravel);
+
+    // Water Drinking Goal
+    let glassesDrank = 6;
+    let goal = 8;
+    let remaining = goal - glassesDrank;
+    let goalReached = glassesDrank >= goal;
+    let healthyDay = goalReached || (glassesDrank >= 6);
+
+    console.log("Glasses Drank: " + glassesDrank);
+    console.log("Remaining: " + remaining);
+    console.log("Goal Reached? " + goalReached);
+    console.log("Healthy Day? " + healthyDay);
+
+    // Library Book Borrowing
+    let borrowed = 2;
+    let limit = 5;
+    let remainingBooks = limit - borrowed;
+    let notExceeded = borrowed <= limit;
+    let canBorrow = notExceeded && (remainingBooks > 0);
+
+    console.log("Borrowed Books: " + borrowed);
+    console.log("Remaining Quota: " + remainingBooks);
+    console.log("Can Borrow More? " + canBorrow);
+
+    // Gym Attendance Reward
+    let visits = 10;
+    let required = 12;
+    let missing = required - visits;
+    let enoughVisits = visits >= required;
+    let eligibleForReward = enoughVisits || visits >= (required - 2);
+
+    console.log("Gym Visits: " + visits);
+    console.log("Visits Missing: " + missing);
+    console.log("Eligible for Reward? " + eligibleForReward);
+
+    // Phone Battery Check
+    let battery = 25;
+    let afterOneHour = battery - 10;
+    let lowBattery = battery < 20;
+    let needsCharging = lowBattery || afterOneHour < 10;
+
+    console.log("Battery: " + battery + "%");
+    console.log("After 1 hour: " + afterOneHour + "%");
+    console.log("Low Battery? " + lowBattery);
+    console.log("Needs Charging? " + needsCharging);
+    //1. qolal
+     qof=21
+     qolka=qof/3
+     qolalka=qof/qolka
+
+
+      console.log('dadka qolalka lo rabo wa :'+qof)
+      console.log('qolalka ay dageen  wa:'+qolka)
+      console.log('qol walbo waxa dagay :'+qolalka)
+
+     //2. lacag bixin
+     lacagta_larabay=5000
+     lacagta_lahelay=4300
+     lacagta_maqan=lacagta_larabay-lacagta_lahelay
+     dadka=15
+     lacgta_qofwlbo=lacagta_lahelay/dadka
+
+
+     console.log('lacagta larabay in lahelo:'+lacagta_larabay)
+     console.log('lacagta lahelay:'+lacagta_lahelay)
+     console.log('lacagta la lumiyay:'+lacagta_maqan)
+     console.log('dadka lo rabay lacgta:'+dadka+ "qof")
+     console.log('qof walbo wuxu helay:'+lacgta_qofwlbo)
+
+
+     //3. mushaar
+     hour=10
+     hours_work=182
+     salary=hour*hours_work
+
+
+
+     console.log("1kii saacad musharka uu qato waa:$"+hour )
+     console.log("sacadaha uu shaqeyay waa:"+hours_work +"hours")
+     console.log("musharka uu qaato waa:$"+salary)
+
+
+
+
+     //4. caanshur
+     salarys=1820
+     caanshur=salary*0.05
+     total_slry=salarys-caanshur
+
+
+     console.log("lacagta uu qaato wa:$"+salarys)
+     console.log("caanshurta wa :$"+caanshur)
+     console.log("total ka wa:$"+total_slry)
+     
+
+     //5. class
+     classs_students=60
+     female=classs_students-32
+     male=classs_students-female
+
+
+     console.log('aradada classka wa :'+classs_students)
+     console.log('gabdhaha dhigto fasalka wa:'+female)
+     console.log('wilashana wa :'+male)
+     
+
+
+
+     // if code keeda
+
+     hours_sleep=8
+     if (hours_sleep>=5){
+        console.log('jamacada waa imaana')
+     }
+       
+
+     caanshur=5
+     if(caanshur>=5){
+        console.log('caanshurta wa bixine')
+     }
+
+     // else code keeda
+     baahi='wee ku hesaa'
+
+     if(baahi==='wee ku heesa') {
+        console.log('wax ayaan cunaya ')
+     }
+     else{
+        console.log('wax macunayo')
+     }
+
+
+     roob='wuu da ayaa'
+     if(roob==="wuu da ayaa"){
+        console.log('roob wa da aa')
+
+     }
+     else{
+        console.log('ma da aayo')
+     }
+     //subjects
+     subjects = ["Math", "English", "Af-Soomaali", "History", "Biology", "Physics"];
+    total = 0;
+
+for (let i = 0; i < subjects.length; i++) {
+  let score = Number(prompt("Geli darajada " + subjects[i] + " (0 ilaa 100):"));
+
+  // Hubinta in score yahay tiro sax ah oo u dhaxaysa 0 ilaa 100
+  if (isNaN(score) || score < 0 || score > 100) {
+    console.log("❌ Waxaad gelisay tiro khaldan ee " + subjects[i] + ". Fadlan geli tiro u dhaxaysa 0 ilaa 100.");
+    i--; // si uu mar kale u weydiiyo isla maadadaas
+    continue;
+  }
+
+  total += score;
+}
+
+average = total / subjects.length;
+
+console.log("✅ Total-ka darajooyinka waa: " + total);
+console.log("✅ Celceliska (Average) waa: " + average);
+
+     //nasted else
+
+     jawiga='qaboow'
+     if (jawiga=='qorax'){
+        console.log('wa qorax')
+     }
+     else{
+        if(jawiga=!'roob'){
+            console.log('qaboow ba jira')
+        }
+        else{
+            console.log('waa qaboow')
+        }
+     }
+        //subjects
+
+
+     
+//return string
+
+function magac(){
+    return 'ibraahim'
+
+}
+console.log(magac())
+
+
+  </script>
+</body>
+</html>
